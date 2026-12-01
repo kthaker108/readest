@@ -9,6 +9,14 @@ The work is split in two:
 | **Person 1** | The engine: which word is current, and when to move on | Done |
 | **Person 2** | The screen: the highlight, page turning, and the controls | To do |
 
+### What Person 1 did
+
+- **Built the engine** (`services/pacer/PacerController.ts`). It splits the current chapter into words and steps through them at the chosen speed. On each step it tells the UI which word to highlight. It handles pause, resume, speed, chunk size and "back one sentence".
+- **Reused RSVP's code instead of copying it.** The word splitting and per-word timing (including the extra pause after punctuation) now live in `services/rsvp/utils.ts`, and both RSVP and the pacer use them. RSVP works exactly as before, and all its tests pass.
+- **Wrote 11 tests** (`src/__tests__/services/pacer-controller.test.ts`) for the speed, pausing, chunks, going back a sentence and reaching the end of a chapter. The full test suite and lint pass.
+
+**Where it left off:** the engine works in tests, but nothing on screen uses it yet. Nobody can start it from the app, and it has never run on a real book. That's what Person 2's half adds.
+
 ## 1. Set up
 
 Use **Node 24**. Newer versions make about 1,300 tests fail and block `git push`.
