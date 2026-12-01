@@ -135,6 +135,17 @@ The reader runs inside each platform's built-in web view, so the pacer needs no 
 
 ## Running the app locally
 
+**Use Node 24**, the version Readest's CI uses. On Node 25 or newer, about 1,300 tests fail with `Cannot read properties of undefined (reading 'getItem')`, and the pre-push hook blocks every push. On macOS:
+
+```bash
+brew install node@24
+echo 'export PATH="/opt/homebrew/opt/node@24/bin:$PATH"' >> ~/.zshrc
+# open a new terminal, then check:
+node -v   # should print v24.x
+```
+
+Then set up and run the app:
+
 ```bash
 git submodule update --init --recursive
 pnpm install
